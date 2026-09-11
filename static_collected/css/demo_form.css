@@ -1,336 +1,1096 @@
-:root{
-  --ink:#0b2239;
-  --muted:#6a7a89;
-  --brand:#0c8c73;
-  --brand-weak:#e6f6f3;
-  --accent:#b83b5e;
-  --error:#d72c2c;
-  --surface:#ffffff;
-  --shadow:0 16px 44px rgba(10,36,60,.18);
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap");
+ 
+ 
+:root {
+ 
+  --ink: #0b2239;
+ 
+  --muted: #6a7a89;
+ 
+  --brand: #0c8c73;
+ 
+  --brand-weak: #e6f6f3;
+ 
+  --accent: #b83b5e;
+ 
+  --error: #d72c2c;
+ 
+  --surface: #ffffff;
+ 
+  --shadow: 0 16px 44px rgba(10, 36, 60, 0.18);
+ 
 }
-
-.modal{
+ 
+ 
+* {
+ 
+  box-sizing: border-box;
+ 
+}
+ 
+ 
+/* ============================================================
+   MODAL
+============================================================ */
+ 
+.modal {
+ 
   position: fixed;
+ 
   inset: 0;
+ 
   display: none;
-  z-index: 20000;
-  padding: 56px 16px 20px;
+ 
+  z-index: 999;
+ 
+  padding: 40px 16px;
+ 
 }
-
-.modal.is-open{
+ 
+ 
+.modal.is-open {
+ 
   display: block;
+ 
 }
-
-.modal__backdrop{
+ 
+ 
+.modal__backdrop {
+ 
   position: absolute;
+ 
   inset: 0;
-  background: rgba(8,18,28,.55);
+ 
+  background: rgba(8, 18, 28, 0.55);
+ 
   backdrop-filter: blur(2px);
+ 
 }
-
-.modal__dialog{
+ 
+ 
+.modal__dialog {
+ 
   position: relative;
-  z-index: 1;
-  width: min(1080px, 92vw);
-  margin: 0 auto;
-  max-height: calc(100dvh - 76px);
+ 
+  width: min(860px, 100%);
+ 
+  max-height: calc(100dvh - 80px);
+ 
+  margin: auto;
+ 
   background: var(--surface);
-  border-radius: 24px;
+ 
+  border-radius: 18px;
+ 
   box-shadow: var(--shadow);
-  padding: 28px 28px 22px;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  overflow: hidden;
+ 
+  padding: 22px 22px 26px;
+ 
+  overflow-y: auto;
+ 
+  overflow-x: hidden;
+ 
 }
-
-.modal__close{
+ 
+ 
+.modal__close {
+ 
   position: absolute;
-  top: 12px;
-  right: 14px;
-  width: 46px;
-  height: 46px;
+ 
+  top: 10px;
+ 
+  right: 12px;
+ 
+  width: 36px;
+ 
+  height: 36px;
+ 
   border: 0;
-  border-radius: 999px;
+ 
+  border-radius: 50%;
+ 
   background: #f2f4f6;
+ 
   color: #334;
+ 
   cursor: pointer;
-  font-size: 30px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
+ 
+  font-size: 20px;
+ 
+  line-height: 36px;
+ 
 }
-
-.modal__title{
-  margin: 0 0 6px;
+ 
+ 
+.modal__title {
+ 
+  margin: 6px 0 4px;
+ 
   color: var(--ink);
-  font: 800 34px/1.15 system-ui;
-  padding-right: 64px;
+ 
+  font-family: "Montserrat", sans-serif;
+ 
+  font-size: 28px;
+ 
+  font-weight: 800;
+ 
+  line-height: 1.2;
+ 
 }
-
-.modal__subtitle{
-  margin: 0 0 16px;
+ 
+ 
+.modal__subtitle {
+ 
+  margin: 0 0 12px;
+ 
   color: var(--muted);
-  font-size: 16px;
-  line-height: 1.4;
+ 
+  font-family: "Montserrat", sans-serif;
+ 
 }
-
-#demoForm{
-  overflow: auto;
-  min-height: 0;
-  -webkit-overflow-scrolling: touch;
-  padding-right: 4px;
+ 
+ 
+/* ============================================================
+   FORM
+============================================================ */
+ 
+#demoForm {
+ 
+  overflow: visible;
+ 
 }
-
-.grid{
+ 
+ 
+.grid {
+ 
   display: grid;
+ 
   grid-template-columns: 1fr 1fr;
-  gap: 20px 18px;
+ 
+  gap: 14px;
+ 
 }
-
-.field{
+ 
+ 
+.field {
+ 
   display: flex;
+ 
   flex-direction: column;
-  gap: 8px;
+ 
+  gap: 6px;
+ 
 }
-
-.field--full{
+ 
+ 
+.field--full {
+ 
   grid-column: 1 / -1;
+ 
 }
-
-label{
-  font-weight: 700;
+ 
+ 
+label {
+ 
+  font-weight: 600;
+ 
   color: var(--ink);
-  font-size: 16px;
+ 
+  font-family: "Montserrat", sans-serif;
+ 
 }
-
+ 
+ 
 input,
 select,
-textarea{
+textarea {
+ 
   width: 100%;
+ 
   border: 1px solid #e1e6ea;
-  border-radius: 14px;
-  padding: 14px 16px;
-  font: 500 16px/1.4 system-ui;
+ 
+  border-radius: 10px;
+ 
+  padding: 10px 12px;
+ 
+  font: 500 14px/1.4 system-ui;
+ 
   outline: 0;
-  background: #fff;
-  color: var(--ink);
+ 
 }
-
-textarea{
-  resize: vertical;
-  min-height: 120px;
-}
-
+ 
+ 
 input:focus,
 select:focus,
-textarea:focus{
+textarea:focus {
+ 
   box-shadow: 0 0 0 3px var(--brand-weak);
+ 
   border-color: #bfeee3;
+ 
 }
-
-.error{
+ 
+ 
+textarea {
+ 
+  resize: vertical;
+ 
+  min-height: 68px;
+ 
+}
+ 
+ 
+.error {
+ 
   color: var(--error);
+ 
   min-height: 14px;
+ 
   font-size: 12px;
+ 
 }
-
-.is-error{
-  border-color: var(--error) !important;
-  box-shadow: 0 0 0 3px rgba(215,44,44,.10) !important;
+ 
+ 
+input.is-error,
+select.is-error,
+textarea.is-error {
+ 
+  border-color: var(--error);
+ 
 }
-
-.privacy{
-  font-size: 13px;
+ 
+ 
+.privacy {
+ 
+  font-size: 12px;
+ 
   color: var(--muted);
-  margin: 12px 0 14px;
-  line-height: 1.45;
+ 
+  margin: 8px 0 14px;
+ 
 }
-
-.form-captcha{
-  margin: 8px 0 4px;
+ 
+ 
+ 
+/* ============================================================
+   CHANGE BY JYOTI - 10-Sep-2026
+   EMAIL OTP VERIFICATION - START
+============================================================ */
+ 
+ 
+/* Whole email OTP field */
+ 
+.demo-email-verification {
+ 
+  width: 100%;
+ 
+  min-width: 0;
+ 
 }
-
-.modal__footer{
-  padding-top: 14px;
-  display: flex;
-  justify-content: flex-start;
-  background: transparent;
-}
-
-.btn-submit{
+ 
+ 
+/* Wrapper allows buttons to stay inside email / OTP input */
+ 
+.demo-email-input-wrap {
+ 
   position: relative;
+ 
+  width: 100%;
+ 
+}
+ 
+ 
+/* Email + OTP inputs */
+ 
+.demo-email-input,
+.demo-otp-input {
+ 
+  width: 100%;
+ 
+  box-sizing: border-box;
+ 
+}
+ 
+ 
+/*
+   Keep enough space on right side
+   for "Verify email"
+*/
+ 
+.demo-email-input {
+ 
+  padding-right: 115px !important;
+ 
+}
+ 
+ 
+/*
+   OTP field needs extra right space
+   for timer + Verify OTP + Resend
+*/
+ 
+.demo-otp-input {
+ 
+  padding-right: 255px !important;
+ 
+  letter-spacing: 3px;
+ 
+  font-weight: 600;
+ 
+}
+ 
+ 
+/* ============================================================
+   VERIFY EMAIL BUTTON
+============================================================ */
+ 
+.demo-verify-email {
+ 
+  position: absolute;
+ 
+  right: 12px;
+ 
+  top: 50%;
+ 
+  transform: translateY(-50%);
+ 
   border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 800;
-  padding: 12px 20px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 8px 24px rgba(184,59,94,.18);
-  font-size: 15px;
-}
-
-.btn-submit[disabled]{
-  opacity: .7;
-  cursor: not-allowed;
-}
-
-.spinner{
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255,255,255,.45);
-  border-top-color: #fff;
-  border-radius: 50%;
-  display: none;
-  animation: spin .7s linear infinite;
-}
-
-.btn-submit.is-loading .spinner{
-  display: inline-block;
-}
-
-@keyframes spin{
-  to{ transform: rotate(360deg); }
-}
-
-.cmms-toast-wrap{
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 21000;
-  display: grid;
-  gap: 10px;
-  max-width: min(92vw, 420px);
-}
-
-.cmms-toast{
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
-  align-items: start;
-  padding: 12px 14px;
-  border-radius: 14px;
-  color: #fff;
-  box-shadow: 0 12px 30px rgba(0,0,0,.18);
-}
-
-.cmms-toast--error{
-  background: #b42318;
-}
-
-.cmms-toast--ok{
-  background: #127c56;
-}
-
-.cmms-toast__close{
-  border: 0;
+ 
   background: transparent;
-  color: inherit;
-  font-size: 20px;
-  line-height: 1;
+ 
+  padding: 0;
+ 
+  color: var(--brand);
+ 
+  font-family: "Montserrat", sans-serif;
+ 
+  font-size: 13px;
+ 
+  font-weight: 700;
+ 
+  text-decoration: underline;
+ 
   cursor: pointer;
+ 
+  white-space: nowrap;
+ 
 }
-
-body.modal-open{
-  overflow: hidden;
+ 
+ 
+.demo-verify-email:hover {
+ 
+  opacity: 0.8;
+ 
 }
-
-@media (max-width: 900px){
-  .grid{
+ 
+ 
+.demo-verify-email:disabled {
+ 
+  opacity: 0.6;
+ 
+  cursor: not-allowed;
+ 
+}
+ 
+ 
+/* ============================================================
+   OTP ACTIONS
+============================================================ */
+ 
+.demo-otp-actions {
+ 
+  position: absolute;
+ 
+  right: 10px;
+ 
+  top: 50%;
+ 
+  transform: translateY(-50%);
+ 
+  display: flex;
+ 
+  align-items: center;
+ 
+  justify-content: flex-end;
+ 
+  gap: 7px;
+ 
+  white-space: nowrap;
+ 
+}
+ 
+ 
+/* OTP expiry timer */
+ 
+.demo-otp-timer {
+ 
+  color: var(--muted);
+ 
+  font-size: 12px;
+ 
+  font-weight: 700;
+ 
+  font-family: "Montserrat", sans-serif;
+ 
+}
+ 
+ 
+/* Verify OTP button */
+ 
+.demo-verify-otp {
+ 
+  border: 0;
+ 
+  border-radius: 7px;
+ 
+  padding: 6px 9px;
+ 
+  background: var(--brand);
+ 
+  color: #ffffff;
+ 
+  font-family: "Montserrat", sans-serif;
+ 
+  font-size: 11px;
+ 
+  font-weight: 700;
+ 
+  cursor: pointer;
+ 
+  white-space: nowrap;
+ 
+}
+ 
+ 
+.demo-verify-otp:hover {
+ 
+  opacity: 0.9;
+ 
+}
+ 
+ 
+.demo-verify-otp:disabled {
+ 
+  opacity: 0.55;
+ 
+  cursor: not-allowed;
+ 
+}
+ 
+ 
+/* Resend OTP */
+ 
+.demo-resend-otp {
+ 
+  border: 0;
+ 
+  background: transparent;
+ 
+  padding: 0;
+ 
+  color: var(--brand);
+ 
+  font-family: "Montserrat", sans-serif;
+ 
+  font-size: 11px;
+ 
+  font-weight: 700;
+ 
+  text-decoration: underline;
+ 
+  cursor: pointer;
+ 
+  white-space: nowrap;
+ 
+}
+ 
+ 
+.demo-resend-otp:disabled {
+ 
+  color: var(--muted);
+ 
+  opacity: 0.65;
+ 
+  cursor: not-allowed;
+ 
+}
+ 
+ 
+/* ============================================================
+   VERIFIED STATUS
+============================================================ */
+ 
+.demo-email-verified {
+ 
+  position: absolute;
+ 
+  right: 12px;
+ 
+  top: 50%;
+ 
+  transform: translateY(-50%);
+ 
+  color: var(--brand);
+ 
+  font-family: "Montserrat", sans-serif;
+ 
+  font-size: 13px;
+ 
+  font-weight: 700;
+ 
+  white-space: nowrap;
+ 
+}
+ 
+ 
+/* Make room for ✓ Verified */
+ 
+.demo-email-input:read-only {
+ 
+  padding-right: 95px !important;
+ 
+  background: #f8fafb;
+ 
+}
+ 
+ 
+/* OTP optional message */
+ 
+.demo-otp-message {
+ 
+  display: block;
+ 
+  color: var(--muted);
+ 
+  font-size: 12px;
+ 
+  min-height: 0;
+ 
+}
+ 
+ 
+/* ============================================================
+   CHANGE BY JYOTI - 10-Sep-2026
+   EMAIL OTP VERIFICATION - END
+============================================================ */
+ 
+ 
+ 
+/* ============================================================
+   CAPTCHA + FOOTER
+============================================================ */
+ 
+.modal__footer {
+ 
+  display: flex !important;
+ 
+  flex-direction: column !important;
+ 
+  align-items: flex-start !important;
+ 
+  gap: 16px !important;
+ 
+  margin-top: 12px !important;
+ 
+  padding-top: 12px !important;
+ 
+  width: 100% !important;
+ 
+}
+ 
+ 
+/* Captcha wrapper */
+ 
+.form-captcha {
+ 
+  width: 328px !important;
+ 
+  min-width: 328px !important;
+ 
+  height: 94px !important;
+ 
+  min-height: 94px !important;
+ 
+  padding: 8px 10px !important;
+ 
+  background: #fff !important;
+ 
+  border-radius: 22px !important;
+ 
+  box-shadow:
+    0 8px 24px rgba(10, 36, 60, 0.08) !important;
+ 
+  display: flex !important;
+ 
+  align-items: center !important;
+ 
+  justify-content: center !important;
+ 
+}
+ 
+ 
+.form-captcha .g-recaptcha {
+ 
+  width: 304px !important;
+ 
+  min-width: 304px !important;
+ 
+  min-height: 78px !important;
+ 
+  transform: none !important;
+ 
+}
+ 
+ 
+ 
+/* ============================================================
+   SUBMIT BUTTON
+============================================================ */
+ 
+.btn-submit,
+#submitBtn {
+ 
+  position: static !important;
+ 
+  margin: 0 !important;
+ 
+  align-self: flex-start !important;
+ 
+  display: inline-flex !important;
+ 
+  align-items: center !important;
+ 
+  justify-content: center !important;
+ 
+  min-height: 64px !important;
+ 
+  padding: 12px 26px !important;
+ 
+  border: 0 !important;
+ 
+  border-radius: 999px !important;
+ 
+  background: var(--accent) !important;
+ 
+  color: #fff !important;
+ 
+  font-weight: 800 !important;
+ 
+  white-space: nowrap !important;
+ 
+  box-shadow:
+    0 8px 24px rgba(184, 59, 94, 0.18) !important;
+ 
+  gap: 10px !important;
+ 
+  cursor: pointer;
+ 
+}
+ 
+ 
+/*
+   CHANGE BY JYOTI:
+   Submit button remains disabled until Email OTP verification
+*/
+ 
+.btn-submit[disabled],
+#submitBtn[disabled] {
+ 
+  opacity: 0.55 !important;
+ 
+  cursor: not-allowed !important;
+ 
+}
+ 
+ 
+/* ============================================================
+   SPINNER
+============================================================ */
+ 
+.spinner {
+ 
+  width: 16px;
+ 
+  height: 16px;
+ 
+  border:
+    2px solid rgba(255, 255, 255, 0.45);
+ 
+  border-top-color: #fff;
+ 
+  border-radius: 50%;
+ 
+  display: none;
+ 
+  animation:
+    spin 0.7s linear infinite;
+ 
+}
+ 
+ 
+.btn-submit.is-loading .spinner,
+#submitBtn.is-loading .spinner {
+ 
+  display: inline-block;
+ 
+}
+ 
+ 
+@keyframes spin {
+ 
+  to {
+ 
+    transform:
+      rotate(360deg);
+ 
+  }
+ 
+}
+ 
+ 
+ 
+/* ============================================================
+   CHANGE BY JYOTI - 10-Sep-2026
+   TOAST MESSAGE
+============================================================ */
+ 
+/*
+   Toast is fixed to the screen.
+   It does NOT require the page to scroll to the top.
+*/
+ 
+#cmmsToastRoot,
+#transformerToastRoot {
+ 
+  position: fixed;
+ 
+  top: 20px;
+ 
+  right: 20px;
+ 
+  z-index: 99999;
+ 
+  display: flex;
+ 
+  flex-direction: column;
+ 
+  gap: 10px;
+ 
+  pointer-events: none;
+ 
+}
+ 
+ 
+.transformer-toast {
+ 
+  min-width: 280px;
+ 
+  max-width: 420px;
+ 
+  padding: 12px 14px;
+ 
+  border-radius: 10px;
+ 
+  display: flex;
+ 
+  align-items: flex-start;
+ 
+  gap: 10px;
+ 
+  background: #ffffff;
+ 
+  color: var(--ink);
+ 
+  box-shadow:
+    0 10px 30px rgba(10, 36, 60, 0.20);
+ 
+  font-family:
+    "Montserrat",
+    sans-serif;
+ 
+  font-size: 13px;
+ 
+  font-weight: 600;
+ 
+  pointer-events: auto;
+ 
+}
+ 
+ 
+.transformer-toast--ok {
+ 
+  border-left:
+    4px solid var(--brand);
+ 
+}
+ 
+ 
+.transformer-toast--error {
+ 
+  border-left:
+    4px solid var(--error);
+ 
+}
+ 
+ 
+.transformer-toast > div {
+ 
+  flex: 1;
+ 
+}
+ 
+ 
+.transformer-toast__close {
+ 
+  border: 0;
+ 
+  background: transparent;
+ 
+  color: var(--muted);
+ 
+  padding: 0;
+ 
+  font-size: 19px;
+ 
+  line-height: 1;
+ 
+  cursor: pointer;
+ 
+}
+ 
+ 
+ 
+/* ============================================================
+   TABLET
+============================================================ */
+ 
+@media (max-width: 900px) {
+ 
+  .grid {
+ 
     grid-template-columns: 1fr;
+ 
   }
-
-  .modal{
-    padding: 44px 12px 16px;
-  }
-
-  .modal__dialog{
-    width: min(760px, 96vw);
-    max-height: calc(100dvh - 60px);
-    border-radius: 20px;
-    padding: 22px 18px 18px;
-  }
-
-  .modal__title{
-    font-size: 28px;
-    padding-right: 58px;
-  }
-
-  .modal__subtitle{
-    font-size: 15px;
-    margin-bottom: 14px;
-  }
-
-  label{
-    font-size: 16px;
-  }
-
-  input,
-  select,
-  textarea{
-    font-size: 15px;
-    padding: 14px 14px;
-  }
+ 
 }
-
-@media (max-width: 560px){
-  .modal{
+ 
+ 
+ 
+/* ============================================================
+   MOBILE
+============================================================ */
+ 
+@media (max-width: 560px) {
+ 
+  .modal {
+ 
     padding: 0;
+ 
   }
-
-  .modal__dialog{
-    margin: 0;
+ 
+ 
+  .modal__dialog {
+ 
     width: 100vw;
+ 
     height: 100dvh;
+ 
     max-height: 100dvh;
+ 
+    margin: 0;
+ 
     border-radius: 0;
-    padding: 20px 16px 16px;
-    grid-template-rows: auto auto 1fr auto;
+ 
+    padding:
+      20px
+      16px
+      16px;
+ 
   }
-
-  .modal__title{
+ 
+ 
+  .modal__title {
+ 
     font-size: 22px;
-    padding-right: 52px;
-    margin-top: 8px;
+ 
   }
-
-  .modal__subtitle{
+ 
+ 
+  .modal__subtitle {
+ 
     font-size: 14px;
-    margin-bottom: 12px;
+ 
   }
-
-  .modal__close{
-    top: 10px;
+ 
+ 
+  .modal__close {
+ 
+    top: 8px;
+ 
+    right: 8px;
+ 
+  }
+ 
+ 
+  .modal__footer {
+ 
+    flex-direction: column;
+ 
+    align-items: flex-start;
+ 
+    gap: 14px;
+ 
+  }
+ 
+ 
+  .form-captcha {
+ 
+    width: 328px !important;
+ 
+    min-width: 328px !important;
+ 
+    max-width: 100% !important;
+ 
+  }
+ 
+ 
+  .btn-submit,
+  #submitBtn {
+ 
+    align-self: flex-start;
+ 
+  }
+ 
+ 
+  /* ==========================================================
+     CHANGE BY JYOTI
+     EMAIL OTP MOBILE
+  ========================================================== */
+ 
+  .demo-email-input {
+ 
+    padding-right: 105px !important;
+ 
+  }
+ 
+ 
+  /*
+     On mobile OTP controls go underneath the OTP field
+     so buttons do not overlap.
+  */
+ 
+  .demo-otp-input {
+ 
+    padding-right: 12px !important;
+ 
+  }
+ 
+ 
+  .demo-otp-actions {
+ 
+    position: static;
+ 
+    transform: none;
+ 
+    width: 100%;
+ 
+    margin-top: 8px;
+ 
+    justify-content: flex-start;
+ 
+    flex-wrap: wrap;
+ 
+  }
+ 
+ 
+  .demo-verify-email {
+ 
     right: 10px;
-    width: 40px;
-    height: 40px;
-    font-size: 28px;
+ 
+    font-size: 12px;
+ 
   }
-
-  #demoForm{
-    padding-right: 0;
-  }
-
-  .modal__footer{
-    padding-top: 12px;
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
-    background: #fff;
-  }
-
-  .btn-submit{
-    min-height: 44px;
-    font-size: 15px;
-  }
-
-  .cmms-toast-wrap{
-    left: 10px;
+ 
+ 
+  .demo-email-verified {
+ 
     right: 10px;
-    bottom: 10px;
-    max-width: none;
+ 
+    font-size: 12px;
+ 
   }
+ 
+ 
+  .demo-verify-otp {
+ 
+    padding:
+      7px
+      10px;
+ 
+    font-size: 11px;
+ 
+  }
+ 
+ 
+  .demo-resend-otp {
+ 
+    font-size: 11px;
+ 
+  }
+ 
+ 
+  /*
+     Toast remains visible on mobile
+     without moving page position.
+  */
+ 
+  #cmmsToastRoot,
+  #transformerToastRoot {
+ 
+    top: 12px;
+ 
+    left: 12px;
+ 
+    right: 12px;
+ 
+  }
+ 
+ 
+  .transformer-toast {
+ 
+    min-width: 0;
+ 
+    width: 100%;
+ 
+    max-width: 100%;
+ 
+  }
+ 
+}
+ 
+ 
+ 
+/* ============================================================
+   VERY SMALL SCREENS
+============================================================ */
+ 
+@media (max-width: 480px) {
+ 
+  .form-captcha {
+ 
+    height: 86px !important;
+ 
+  }
+ 
+ 
+  .form-captcha .g-recaptcha {
+ 
+    transform:
+      scale(0.92) !important;
+ 
+    transform-origin:
+      left center !important;
+ 
+  }
+ 
 }
