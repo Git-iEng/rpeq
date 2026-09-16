@@ -14,6 +14,15 @@
   <link rel="stylesheet" href="{% static 'css/rpeq-signoff-services.css' %}">
   <link rel="icon" href="{% static 'images/logo1.png' %}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Updated by Diptee on 16-Sep-2026: START -->
+  <style>
+    #demoModal.modal {
+      z-index: 100000 !important;
+    }
+  </style>
+  <!-- Updated by Diptee on 16-Sep-2026: END -->
+
 </head>
 <body>
 
@@ -36,7 +45,9 @@
 
           <div class="rpeq-hero-actions">
             <a href="#services" class="rpeq-btn rpeq-btn-primary">Explore Services</a>
-            <a href="#contact" class="rpeq-btn rpeq-btn-secondary">Submit Enquiry</a>
+            <!-- Updated by Diptee on 16-Sep-2026: START -->
+            <a href="#contact" class="rpeq-btn rpeq-btn-secondary js-open-demo">Submit Enquiry</a>
+            <!-- Updated by Diptee on 16-Sep-2026: END -->
           </div>
 
           <div class="rpeq-hero-metrics">
